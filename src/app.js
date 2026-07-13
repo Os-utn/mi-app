@@ -12,4 +12,6 @@ app.get('/', (req, res) => {
 
 app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
 
+console.log(`App version: ${process.env.APP_VERSION || '1.0.0'}`);
+
 module.exports = app;
