@@ -1,0 +1,21 @@
+{
+  "name": "mi-app",
+  "version": "1.0.0",
+  "description": "App de ejemplo para pipeline Jenkins -> Docker Hub",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "mocha tests/**/*.test.js --reporter mocha-junit-reporter --reporter-options mochaFile=./test-results/results.xml",
+    "test:local": "mocha tests/**/*.test.js --reporter spec"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "mocha": "^10.4.0",
+    "supertest": "^7.0.0",
+    "mocha-junit-reporter": "^2.2.1"
+  },
+  "license": "MIT"
+}

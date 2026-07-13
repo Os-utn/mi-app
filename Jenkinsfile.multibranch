@@ -1,0 +1,30 @@
+// Multibranch: tag = nombre de rama; en main además se publica 'latest'
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'tu-usuario/mi-app'
+    }
+
+    stages {
+        stage('Build & Push') {
+            steps {
+                script {
+                    def branch = env.BRANCH_NAME ?: 'main'
+                    def tag = (branch == 'main') ? 'latest' : branch.replaceAll('/', '-')
+
+                    def img = docker.build("${IMAGE_NAME}:${tag}")
+
+                    if (branch == 'main') {
+                        docker.withRegistry('https://index.docker.io/v1/', 'docker-hub-credentials') {
+                            img.push()
+                            img.push('latest')
+                        }
+                    } else {
+                        echo "Rama ${branch}: solo build, sin push."
+                    }
+                }
+            }
+        }
+    }
+}
