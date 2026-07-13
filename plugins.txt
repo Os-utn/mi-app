@@ -1,0 +1,11 @@
+workflow-aggregator
+docker-workflow
+docker-plugin
+github
+github-branch-source
+pipeline-stage-view
+git
+junit
+credentials-binding
+email-ext
+blueocean
